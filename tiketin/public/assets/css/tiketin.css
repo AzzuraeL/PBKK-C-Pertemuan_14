@@ -1,0 +1,396 @@
+:root {
+    --tiketin-primary: #123B72;
+    --tiketin-primary-dark: #0C2A52;
+    --tiketin-secondary: #2563EB;
+    --tiketin-accent: #F59E0B;
+    --tiketin-accent-hover: #D97706;
+    --tiketin-bg: #F1F5F9;
+    --tiketin-surface: #FFFFFF;
+    --tiketin-text: #0F172A;
+    --tiketin-muted: #64748B;
+    --tiketin-border: #E2E8F0;
+}
+
+body {
+    font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: var(--tiketin-bg);
+    color: var(--tiketin-text);
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, .font-heading {
+    font-family: 'Poppins', 'Inter', sans-serif;
+    letter-spacing: -0.02em;
+}
+
+/* Navbar */
+.tiketin-navbar {
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--tiketin-border);
+}
+
+.brand-mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--tiketin-primary), var(--tiketin-secondary));
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    box-shadow: 0 6px 14px rgba(18, 59, 114, 0.22);
+}
+
+.brand-wordmark {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    color: var(--tiketin-primary);
+    letter-spacing: 0.03em;
+}
+
+.nav-link-custom {
+    color: #334155;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: color 0.2s ease;
+}
+
+.nav-link-custom:hover,
+.nav-link-custom.active {
+    color: var(--tiketin-secondary);
+}
+
+/* Buttons */
+.btn-tiketin-primary {
+    background-color: var(--tiketin-primary);
+    border-color: var(--tiketin-primary);
+    color: #fff;
+    font-weight: 600;
+}
+
+.btn-tiketin-primary:hover {
+    background-color: var(--tiketin-primary-dark);
+    border-color: var(--tiketin-primary-dark);
+    color: #fff;
+}
+
+.btn-tiketin-secondary {
+    background-color: var(--tiketin-secondary);
+    border-color: var(--tiketin-secondary);
+    color: #fff;
+    font-weight: 600;
+}
+
+.btn-tiketin-secondary:hover {
+    background-color: #1D4ED8;
+    border-color: #1D4ED8;
+    color: #fff;
+}
+
+.btn-tiketin-accent {
+    background-color: var(--tiketin-accent);
+    border-color: var(--tiketin-accent);
+    color: #0F172A;
+    font-weight: 700;
+}
+
+.btn-tiketin-accent:hover {
+    background-color: var(--tiketin-accent-hover);
+    border-color: var(--tiketin-accent-hover);
+    color: #0F172A;
+}
+
+/* Hero Section */
+.hero-section {
+    position: relative;
+    background: linear-gradient(135deg, #0D2B56 0%, var(--tiketin-primary) 48%, #1D4ED8 100%);
+    color: #fff;
+    overflow: hidden;
+    padding: 4.5rem 0 4.5rem;
+}
+
+.hero-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(circle at 18% 20%, rgba(245, 158, 11, 0.16), transparent 36%),
+        radial-gradient(circle at 85% 75%, rgba(37, 99, 235, 0.35), transparent 40%),
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: auto, auto, 38px 38px, 38px 38px;
+    pointer-events: none;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #FDE68A;
+}
+
+.hero-search-card {
+    background: rgba(255, 255, 255, 0.98);
+    border-radius: 1rem;
+    padding: 0.75rem;
+    box-shadow: 0 20px 45px rgba(10, 25, 55, 0.28);
+}
+
+.hero-search-card .form-control,
+.hero-search-card .form-select {
+    border: 0;
+    box-shadow: none;
+    background-color: transparent;
+    color: var(--tiketin-text);
+}
+
+/* E-Ticket Mockup in Hero */
+.eticket-mockup {
+    background: #FFFFFF;
+    color: var(--tiketin-text);
+    border-radius: 1.25rem;
+    box-shadow: 0 24px 50px rgba(8, 22, 48, 0.35);
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.eticket-mockup-header {
+    background: linear-gradient(120deg, var(--tiketin-primary), var(--tiketin-secondary));
+    color: #fff;
+    padding: 1.15rem 1.35rem;
+}
+
+.eticket-divider {
+    position: relative;
+    border-top: 2px dashed #CBD5E1;
+    margin: 0.9rem 0;
+}
+
+.eticket-divider::before,
+.eticket-divider::after {
+    content: "";
+    position: absolute;
+    top: -11px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #17439A;
+}
+
+.eticket-divider::before {
+    left: -26px;
+}
+
+.eticket-divider::after {
+    right: -26px;
+}
+
+/* Section Helpers */
+.section-padding {
+    padding: 4.25rem 0;
+}
+
+.section-eyebrow {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--tiketin-secondary);
+    background: rgba(37, 99, 235, 0.1);
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    margin-bottom: 0.75rem;
+}
+
+/* Category Cards */
+.category-card {
+    background: var(--tiketin-surface);
+    border: 1px solid var(--tiketin-border);
+    border-radius: 1rem;
+    padding: 1.35rem;
+    height: 100%;
+    transition: all 0.22s ease;
+    cursor: pointer;
+    text-align: left;
+}
+
+.category-card:hover,
+.category-card.active {
+    border-color: var(--tiketin-secondary);
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px rgba(18, 59, 114, 0.1);
+}
+
+.category-card.active {
+    background: linear-gradient(180deg, #EFF6FF 0%, #FFFFFF 100%);
+}
+
+.category-icon-box {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: rgba(37, 99, 235, 0.1);
+    color: var(--tiketin-secondary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    margin-bottom: 1rem;
+    transition: all 0.22s ease;
+}
+
+.category-card:hover .category-icon-box,
+.category-card.active .category-icon-box {
+    background: var(--tiketin-primary);
+    color: #fff;
+}
+
+/* Event Cards */
+.event-card {
+    background: var(--tiketin-surface);
+    border: 1px solid var(--tiketin-border);
+    border-radius: 1.1rem;
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.event-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 34px rgba(15, 23, 42, 0.09);
+}
+
+.event-poster {
+    position: relative;
+    height: 175px;
+    padding: 1.1rem 1.25rem;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.poster-blue {
+    background: linear-gradient(135deg, #123B72 0%, #2563EB 100%);
+}
+
+.poster-indigo {
+    background: linear-gradient(135deg, #1E1B4B 0%, #4338CA 100%);
+}
+
+.poster-amber {
+    background: linear-gradient(135deg, #78350F 0%, #D97706 100%);
+}
+
+.poster-teal {
+    background: linear-gradient(135deg, #0F3D3E 0%, #0D9488 100%);
+}
+
+.poster-navy {
+    background: linear-gradient(135deg, #0F172A 0%, #1D4ED8 100%);
+}
+
+.event-poster-pattern {
+    position: absolute;
+    right: -12px;
+    bottom: -14px;
+    font-size: 6rem;
+    opacity: 0.14;
+    pointer-events: none;
+}
+
+.stock-pill {
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+}
+
+.tier-chip {
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.2rem 0.55rem;
+    border-radius: 6px;
+    background: #F1F5F9;
+    color: #334155;
+    border: 1px solid #E2E8F0;
+}
+
+/* Process Steps */
+.step-card {
+    background: #FFFFFF;
+    border: 1px solid var(--tiketin-border);
+    border-radius: 1rem;
+    padding: 1.5rem 1.25rem;
+    height: 100%;
+    position: relative;
+}
+
+.step-number {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--tiketin-primary);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.85rem;
+}
+
+/* Role Cards */
+.role-card {
+    background: #FFFFFF;
+    border: 1px solid var(--tiketin-border);
+    border-top: 4px solid var(--tiketin-secondary);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    height: 100%;
+}
+
+.role-card.role-admin { border-top-color: var(--tiketin-primary); }
+.role-card.role-organizer { border-top-color: var(--tiketin-secondary); }
+.role-card.role-officer { border-top-color: var(--tiketin-accent); }
+.role-card.role-customer { border-top-color: #10B981; }
+
+/* Payment & Security */
+.payment-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.55rem 0.95rem;
+    border-radius: 0.75rem;
+    background: #FFFFFF;
+    border: 1px solid var(--tiketin-border);
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: var(--tiketin-primary);
+}
+
+/* Footer */
+.tiketin-footer {
+    background: #0B1F3F;
+    color: #CBD5E1;
+}
+
+.tiketin-footer a {
+    color: #E2E8F0;
+    text-decoration: none;
+}
+
+.tiketin-footer a:hover {
+    color: var(--tiketin-accent);
+}
