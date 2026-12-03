@@ -120,22 +120,54 @@ async function setViewport(send, width, height, mobile = false) {
 
 async function capture(send, filename, fullPage = false) {
     if (!captureFlag) return;
-    let clip;
+
+    // Hide CI4 debug toolbar in documentation screenshots
+    await evaluate(send, `(() => {
+        const tb = document.getElementById('toolbarContainer');
+        if (tb) tb.style.display = 'none';
+    })()`);
+
     if (fullPage) {
         const metrics = await send('Page.getLayoutMetrics');
         const contentSize = metrics.cssContentSize || metrics.contentSize;
-        clip = {
-            x: 0,
-            y: 0,
-            width: Math.ceil(contentSize.width),
-            height: Math.ceil(contentSize.height),
-            scale: 1,
-        };
+        const fullWidth = Math.ceil(contentSize.width);
+        const fullHeight = Math.ceil(contentSize.height);
+
+        await send('Emulation.setDeviceMetricsOverride', {
+            width: fullWidth,
+            height: fullHeight,
+            deviceScaleFactor: 1,
+            mobile: false,
+        });
+        await sleep(350);
+
+        const { data } = await send('Page.captureScreenshot', {
+            format: 'png',
+            fromSurface: true,
+            captureBeyondViewport: true,
+            clip: {
+                x: 0,
+                y: 0,
+                width: fullWidth,
+                height: fullHeight,
+                scale: 1,
+            },
+        });
+        fs.writeFileSync(path.join(screenshotsDir, filename), Buffer.from(data, 'base64'));
+
+        await send('Emulation.setDeviceMetricsOverride', {
+            width: 1440,
+            height: 900,
+            deviceScaleFactor: 1,
+            mobile: false,
+        });
+        await sleep(200);
+        return;
     }
+
     const { data } = await send('Page.captureScreenshot', {
         format: 'png',
         fromSurface: true,
-        ...(clip ? { clip } : {}),
     });
     fs.writeFileSync(path.join(screenshotsDir, filename), Buffer.from(data, 'base64'));
 }
